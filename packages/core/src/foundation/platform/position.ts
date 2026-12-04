@@ -452,8 +452,8 @@ function visibleViewport() {
   }
 }
 
-// What the ancestors up to the popup's containing block clip it to, or the
-// window. A submenu keeps to what the outermost inline popup around it does.
+// What the ancestors up to the popup's containing block clip it to, by overflow
+// or paint containment, or the window. A submenu keeps to what the outermost inline popup around it does.
 function inlineViewport(el: HTMLElement) {
   let bounds = visibleViewport()
   let outermost = el
@@ -470,8 +470,12 @@ function inlineViewport(el: HTMLElement) {
     node && node !== el.ownerDocument.body;
     node = node.parentElement
   ) {
-    const { overflowX, overflowY } = getComputedStyle(node)
-    if (overflowX !== "visible" || overflowY !== "visible") {
+    const { overflowX, overflowY, contain } = getComputedStyle(node)
+    if (
+      overflowX !== "visible" ||
+      overflowY !== "visible" ||
+      /paint|strict|content/.test(contain)
+    ) {
       const rect = node.getBoundingClientRect()
       const scaleX = node.offsetWidth ? rect.width / node.offsetWidth : 1
       const scaleY = node.offsetHeight ? rect.height / node.offsetHeight : 1
