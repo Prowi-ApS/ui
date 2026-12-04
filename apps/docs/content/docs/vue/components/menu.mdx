@@ -208,6 +208,8 @@ Menus render in place and use the top layer. `container` moves the popup to anot
 <MenuContent :container="panel" />
 ```
 
+`inline` keeps the menu and its submenus out of the top layer, so a frame like an app preview holds them. [Inside a Frame](../popups#inside-a-frame) says how it's placed.
+
 ## Animation
 
 The menu stays mounted through an exit animation. `data-starting-style`, `data-ending-style`, `data-side`, and `--transform-origin` describe the transition. `keep-mounted` leaves the closed content hidden afterward; `@open-change-complete` reports when it finishes.

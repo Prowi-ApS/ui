@@ -1009,7 +1009,7 @@ test.describe("top layer", () => {
   })
 })
 
-test("inline content stays where it renders, and the page places it", async ({
+test("inline content stays where it renders, placed beside its trigger", async ({
   page,
   open,
 }) => {
@@ -1020,9 +1020,14 @@ test("inline content stays where it renders, and the page places it", async ({
     await dialog(page).evaluate((el) => ({
       topLayer: el.matches(":popover-open"),
       inFixture: !!el.parentElement?.closest(".fixture"),
-      left: el.style.left,
+      placed: el.style.left !== "",
     }))
-  ).toEqual({ topLayer: false, inFixture: true, left: "" })
+  ).toEqual({ topLayer: false, inFixture: true, placed: true })
+  const [popup, button] = await Promise.all([
+    dialog(page).boundingBox(),
+    trigger(page).boundingBox(),
+  ])
+  expect(popup!.y).toBeGreaterThanOrEqual(button!.y + button!.height)
   await page.keyboard.press("Escape")
   await expect(dialog(page)).toBeHidden()
   await expect(trigger(page)).toBeFocused()

@@ -140,7 +140,9 @@ onMounted(() => {
         <Menu>
           <MenuTrigger>Actions</MenuTrigger>
           <MenuContent inline :container="outer" class="popup">
-            <MenuItem value="rename" class="item">Rename the whole thing</MenuItem>
+            <MenuItem value="rename" class="item"
+              >Rename the whole thing</MenuItem
+            >
           </MenuContent>
         </Menu>
       </div>

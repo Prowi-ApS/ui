@@ -88,10 +88,11 @@ type PortalProps = {
  */
 type InlineProps = {
   /**
-   * Renders the popup where it is in the page instead of in the top layer, so it stays inside a frame,
-   * like an app preview, and keeps to the frame's edges. The popup is placed against its trigger inside
-   * its nearest positioned ancestor, so give the frame a `position` other than `static`. Set `data-inline`
-   * on the content, and on every popup inside it, which stays inline too. Read when the content binds.
+   * Renders the popup where it is in the page instead of in the top layer, so it can stay inside a frame,
+   * like an app preview. It's placed against its trigger as usual, flipping and shifting to stay inside
+   * what clips it: the ancestors with `overflow` other than `visible`, up to its containing block, so give
+   * the frame `position` and `overflow: hidden`. Pair it with `container` to render into the frame itself.
+   * The content has `data-inline`, and popups inside it, like submenus, are inline too. Read when it opens.
    * @defaultValue false
    */
   inline?: boolean
@@ -451,12 +452,10 @@ function visibleViewport() {
   }
 }
 
-// The part of the nearest positioned ancestor an inline popup stays inside:
-// its padding box, as far as the window shows it. A popup inside another
-// inline popup, like a submenu, stays inside the frame of the outermost one.
-// With no such ancestor, the window.
+// What the ancestors up to the popup's containing block clip it to, or the
+// window. A submenu keeps to what the outermost inline popup around it does.
 function inlineViewport(el: HTMLElement) {
-  const visible = visibleViewport()
+  let bounds = visibleViewport()
   let outermost = el
   for (
     let around = el.parentElement?.closest<HTMLElement>("[data-inline]");
@@ -465,33 +464,39 @@ function inlineViewport(el: HTMLElement) {
   ) {
     outermost = around
   }
-  const parent = outermost.offsetParent
-  if (
-    !(parent instanceof HTMLElement) ||
-    parent === el.ownerDocument.body ||
-    parent === el.ownerDocument.documentElement
+  const block = outermost.offsetParent
+  for (
+    let node = outermost.parentElement;
+    node && node !== el.ownerDocument.body;
+    node = node.parentElement
   ) {
-    return visible
+    const { overflowX, overflowY } = getComputedStyle(node)
+    if (overflowX !== "visible" || overflowY !== "visible") {
+      const rect = node.getBoundingClientRect()
+      const scaleX = node.offsetWidth ? rect.width / node.offsetWidth : 1
+      const scaleY = node.offsetHeight ? rect.height / node.offsetHeight : 1
+      const left = Math.max(bounds.x, rect.x + node.clientLeft * scaleX)
+      const top = Math.max(bounds.y, rect.y + node.clientTop * scaleY)
+      const right = Math.min(
+        bounds.x + bounds.width,
+        rect.x + (node.clientLeft + node.clientWidth) * scaleX
+      )
+      const bottom = Math.min(
+        bounds.y + bounds.height,
+        rect.y + (node.clientTop + node.clientHeight) * scaleY
+      )
+      bounds = {
+        x: left,
+        y: top,
+        width: Math.max(0, right - left),
+        height: Math.max(0, bottom - top),
+      }
+    }
+    if (node === block) {
+      break
+    }
   }
-  const rect = parent.getBoundingClientRect()
-  const scaleX = parent.offsetWidth ? rect.width / parent.offsetWidth : 1
-  const scaleY = parent.offsetHeight ? rect.height / parent.offsetHeight : 1
-  const left = Math.max(visible.x, rect.x + parent.clientLeft * scaleX)
-  const top = Math.max(visible.y, rect.y + parent.clientTop * scaleY)
-  const right = Math.min(
-    visible.x + visible.width,
-    rect.x + (parent.clientLeft + parent.clientWidth) * scaleX
-  )
-  const bottom = Math.min(
-    visible.y + visible.height,
-    rect.y + (parent.clientTop + parent.clientHeight) * scaleY
-  )
-  return {
-    x: left,
-    y: top,
-    width: Math.max(0, right - left),
-    height: Math.max(0, bottom - top),
-  }
+  return bounds
 }
 
 /**

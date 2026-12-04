@@ -381,7 +381,7 @@ Pass a controller from `createComboboxController()`. It can read or set the valu
 
 `side` and `align` place the popup around the input or chips. `anchor` can use a different element, and `ComboboxArrow` follows the side chosen after collision handling. [Popups](../popups#place-the-content) covers offsets and available space.
 
-The page stays usable by default. `modal="pointer"` makes an outside press only dismiss the list; `modal` also locks scrolling and makes the rest of the page inert. The popup uses the top layer and renders in place; use `container` when its DOM belongs elsewhere, such as a shadow root.
+The page stays usable by default. `modal="pointer"` makes an outside press only dismiss the list; `modal` also locks scrolling and makes the rest of the page inert. The popup uses the top layer and renders in place; use `container` when its DOM belongs elsewhere, such as a shadow root. `inline` keeps it inside a frame, like an app preview: [Inside a Frame](../popups#inside-a-frame).
 
 <ComponentExample
   name="combobox/positioning"

@@ -207,6 +207,8 @@ Tooltips render in place and show in the top layer, so no ancestor clips or cove
 <TooltipContent :container="shadowRoot" />
 ```
 
+`inline` keeps the tooltip inside a frame, like an app preview, instead of the top layer: [Inside a Frame](../popups#inside-a-frame).
+
 ## Custom Rendering
 
 Every part takes a `#render` slot, which receives the props to bind and the part's state. See [Parts and Composition](../parts-and-composition) for prop merging and state-based rendering.
