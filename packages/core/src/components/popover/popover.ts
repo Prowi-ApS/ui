@@ -10,6 +10,7 @@ import {
 } from "../../foundation/popups/popup"
 import { modalAttribute } from "../../foundation/popups/modal-attribute"
 import {
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -206,7 +207,8 @@ type TriggerProps = {
 }
 
 type ContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the trigger the popover opens on.
      * @defaultValue "bottom"
@@ -242,11 +244,6 @@ type ContentProps = PositionProps &
      * @defaultValue false
      */
     keepMounted?: boolean
-    /**
-     * Renders the popover where it is in the page instead of above it, inside its parent's layout and stacking, and leaves placing it to your CSS: `side`, `align` and the offsets don't apply.
-     * @defaultValue false
-     */
-    inline?: boolean
   }
 
 type ShortcutProps = {

@@ -11,6 +11,7 @@ import type {
 } from "../calendar/calendar"
 import { type ISODate } from "../../foundation/date/plain-date"
 import {
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -358,7 +359,8 @@ type DatePickerInputProps = {
  * @stable
  */
 type DatePickerContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the input the popup opens on.
      * @defaultValue "bottom"

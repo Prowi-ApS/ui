@@ -287,6 +287,7 @@ const datePickerSlots = (slot: SlotFactory<State, DatePickerApi>) => ({
       anchor: "string",
       finalFocus: "string",
       keepMounted: "boolean",
+      inline: "boolean",
     },
     connect: registerPopupElement,
     state: (state) => ({ open: state.open, presentation: state.presentation }),

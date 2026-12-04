@@ -353,6 +353,7 @@ const ComboboxContent = withElement(
       anchor: [Object, String] as PropType<Anchor | string | null>,
       keepMounted: optionalBoolean,
       container: containerProp,
+      inline: optionalBoolean,
     },
     slots: Object as PartSlots<typeof comboboxPrimitive, "content">,
     setup(props, { slots }) {
@@ -380,10 +381,11 @@ const ComboboxContent = withElement(
         if (!element) {
           return null
         }
-        return renderPopup(
-          sheetViewport(combobox, element),
-          props.container ?? inherited()
-        )
+        const shown = sheetViewport(combobox, element)
+        const container = props.container ?? inherited()
+        return props.inline && !container
+          ? shown
+          : renderPopup(shown, container)
       }
     },
   })

@@ -176,6 +176,8 @@ const TooltipContent = withPayload(
         anchor: [Object, String] as PropType<Anchor | string | null>,
         // Renders the popup into this element instead of in place.
         container: containerProp,
+        // Renders the popup where it is, inside the page's layout, instead of in the top layer.
+        inline: optionalBoolean,
       },
       slots: Object as PartSlots<typeof tooltipPrimitive, "content">,
       setup(props) {
@@ -189,7 +191,12 @@ const TooltipContent = withPayload(
         const part = usePart(tooltip, "content", content)
         return () => {
           const element = part()
-          return element && renderPopup(element, target())
+          return (
+            element &&
+            (props.inline && !target()
+              ? element
+              : renderPopup(element, target()))
+          )
         }
       },
     })

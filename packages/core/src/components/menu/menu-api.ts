@@ -24,6 +24,7 @@ import {
 import type { createOpenSteps } from "../../foundation/popups/popup-steps"
 import {
   type Anchor,
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -207,7 +208,8 @@ type IndicatorProps = {
 }
 
 type ContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.
      * @defaultValue "bottom"

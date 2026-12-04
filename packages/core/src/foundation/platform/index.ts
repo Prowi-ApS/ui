@@ -45,6 +45,7 @@ export {
 } from "./platform"
 export {
   type Anchor,
+  type InlineProps,
   type PortalProps,
   position,
   type PositionOptions,

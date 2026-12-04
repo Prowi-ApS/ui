@@ -177,7 +177,7 @@ function bindPopupContent(
   } = internal
   const { placement } = preset
   preset.resetStyles?.bind(el)
-  // Dialog and Popover content take it.
+  // Content that doesn't place itself, like a dialog's, reads it here; the rest pass it through their placement.
   const inline = !!(contentProps(key) as { inline?: boolean }).inline
   return (presentation ?? popup).bind(el, {
     inline,
@@ -187,14 +187,13 @@ function bindPopupContent(
       placement?.anchor(el, contentProps().anchor, triggerElement),
     // Props are read on every check, so a new side applies while open.
     position:
-      placement && !inline
-        ? () =>
-            placement.options(
-              contentProps(key),
-              { side: preset.side, align: "center" },
-              element("arrow")
-            )
-        : undefined,
+      placement &&
+      (() =>
+        placement.options(
+          contentProps(key),
+          { side: preset.side, align: "center" },
+          element("arrow")
+        )),
     rendered: part && ((listener) => onProps(part, listener)),
     // Where focus goes once the popup and its children have bound. Hover content takes none.
     initialFocus:

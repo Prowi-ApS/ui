@@ -1042,6 +1042,15 @@ function createPopupLayer<
     }
   }
 
+  // Inside a popup that stays in place, one stays too, or it would escape its frame.
+  function isInline(el: HTMLElement, config: AttachConfig) {
+    return !!(
+      config.inline ||
+      config.position?.().inline ||
+      el.parentElement?.closest("[data-inline]")
+    )
+  }
+
   function attach(el: HTMLElement, config: AttachConfig) {
     const cleanups: (() => void)[] = []
     const trigger = options.trigger()
@@ -1060,16 +1069,21 @@ function createPopupLayer<
     }
     el.removeAttribute("hidden")
     host.removeAttribute("hidden")
+    const inline = isInline(el, config)
+    if (inline) {
+      el.setAttribute("data-inline", "")
+      cleanups.push(() => el.removeAttribute("data-inline"))
+    }
     // The backdrop goes into the top layer first, so it sits just below the popup.
     const backdrop = shown?.backdrop
     if (backdrop) {
-      const stop = showBackdrop(backdrop, config.inline)
+      const stop = showBackdrop(backdrop, inline)
       cleanups.push(() => {
         stop()
         hideBackdrop(backdrop)
       })
     }
-    if (!config.inline) {
+    if (!inline) {
       host.setAttribute("popover", "manual")
       try {
         host.showPopover()
@@ -1079,7 +1093,7 @@ function createPopupLayer<
       const placement = options.position(
         () => config.anchor?.() ?? options.trigger(),
         el,
-        config.position
+        inline ? () => ({ ...config.position!(), inline }) : config.position
       )
       place = placement.place
       checkPlacement = placement.follow
@@ -1088,7 +1102,7 @@ function createPopupLayer<
         cleanups.push(config.rendered(placement.follow))
       }
     }
-    if (!config.inline && !supportsTopLayer() && !host.style.zIndex) {
+    if (!inline && !supportsTopLayer() && !host.style.zIndex) {
       host.style.zIndex = "2147483000"
     }
     cleanups.push(
@@ -1407,7 +1421,7 @@ function createPopupLayer<
       }
       // A framework can detach and reattach a live element, like React's
       // StrictMode. Hiding would send focus back to the trigger.
-      if (!store.get().mounted && !config.inline) {
+      if (!store.get().mounted && !inline) {
         try {
           host.hidePopover()
         } catch {}
@@ -1691,7 +1705,7 @@ function createPopupLayer<
       }
       const { el } = shown
       const host = bound?.config.host?.() ?? el
-      const inline = !!bound?.config.inline
+      const inline = !!bound && isInline(el, bound.config)
       shown.backdrop = backdrop
       const stop = showBackdrop(backdrop, inline)
       const active = activeElement()

@@ -9,6 +9,7 @@ import { flagWhileBound } from "../kernel/bound-keys"
 import { pressKeepsFocus } from "../focus/press-keeps-focus"
 import {
   type Anchor,
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../platform/position"
@@ -41,7 +42,9 @@ type ListPopupState = {
   prepared?: boolean
 }
 
-type ListContentProps = PositionProps & PortalProps & { keepMounted?: boolean }
+type ListContentProps = PositionProps &
+  PortalProps &
+  InlineProps & { keepMounted?: boolean }
 
 // What a list's content binds with, from its component.
 type ListContentInternal = {
@@ -99,6 +102,7 @@ function listContentPart<
       arrowPadding: "number",
       container: "value",
       anchor: "string",
+      inline: "boolean",
       keepMounted: "boolean",
     },
     connect: registerPopupElement,
