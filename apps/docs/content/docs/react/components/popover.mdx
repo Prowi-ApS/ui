@@ -216,7 +216,7 @@ const [container, setContainer] = React.useState<HTMLDivElement | null>(null)
 
 ## In Place
 
-A popover opens above the page. Set `inline` on the content to render it where it is, inside its parent's layout and stacking, like a panel that opens out of a corner widget. Your CSS places it, so `side`, `align` and the offsets don't apply.
+A popover opens above the page. Set `inline` on the content to render it where it is, inside its parent's layout and stacking, like a panel that opens out of a corner widget. It's placed against its trigger as usual, flipping and shifting to stay inside what clips it, like a frame with `overflow: hidden`.
 
 <ComponentExample
   name="popover/inline"

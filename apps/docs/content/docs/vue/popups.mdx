@@ -116,6 +116,14 @@ In a page `<KeepAlive>` caches, an open popup leaves with the page, from its `co
 
 [Styling and Animation](./styling-and-animation) covers transitions. For toasts and confirms, mount `OverlayHost` once near your app's root; [Toast](./components/toast) and [Alert Dialog](./components/alert-dialog) show the setup.
 
+## Inside a Frame
+
+Popups open in the top layer, above every ancestor, so one in an app preview opens over the whole window. Set `inline` on the content of a menu, select, combobox, tooltip, popover or date picker to keep it where it renders. It's still placed against its trigger, and flips and shifts to stay inside what clips it: the ancestors with an `overflow` other than `visible`, up to its containing block. Give the frame `position: relative` and `overflow: hidden`, and `container` the frame to render into it from deeper in the page. Style the popup's `z-index` yourself, since nothing lifts it. Popups inside it, like submenus, stay inline, and `data-inline` marks each one.
+
+```vue
+<MenuContent inline :container="frame" />
+```
+
 ## Overlays From Other Packages
 
 A toaster or chat widget from another package renders outside the top layer, so an open modal dialog covers it and makes it inert. Wrap it in an element of your own, show the wrapper in the top layer and bind it with `bindPersistentLayer`. [Overlays From Other Code](../core/behaviors/bind-layer#overlays-from-other-code) has the function and styles. The widget then shows above every modal, its buttons take presses, and pressing them doesn't close the dialog.

@@ -1104,9 +1104,7 @@ function createPopupLayer<
     }
   }
 
-  // Stays where it renders when asked to, by the content's `inline` option or the
-  // layer's, or when it sits inside a popup that does, which would otherwise
-  // escape the frame its parent holds.
+  // Inside a popup that stays in place, one stays too, or it would escape its frame.
   function isInline(el: HTMLElement, config: AttachConfig) {
     return !!(
       config.inline ||

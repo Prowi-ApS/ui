@@ -720,6 +720,7 @@ const cases: Case[] = [
     },
     skip: {
       ...popupSkips,
+      "content.inline": inlineSkip,
       "open: true to false":
         "Closed, its content keeps the place it last had, hidden.",
     },
@@ -754,6 +755,7 @@ const cases: Case[] = [
     },
     skip: {
       ...popupSkips,
+      "content.inline": inlineSkip,
       items: "The markup names the items.",
       parent: "A parent menu's controller, handed over like `controller`.",
       menubar: "A menubar's controller, handed over like `controller`.",
@@ -798,6 +800,7 @@ const cases: Case[] = [
       "open: false to true":
         "Opened after it renders, it highlights its first item, as opening it by hand does.",
       ...popupSkips,
+      "content.inline": inlineSkip,
       ...listSkips,
       "open: true to false":
         "Once opened, the list stays rendered, closed, so its items can name the value.",
@@ -840,6 +843,7 @@ const cases: Case[] = [
     },
     skip: {
       ...popupSkips,
+      "content.inline": inlineSkip,
       ...listSkips,
       items: "Changing the data is the list tests' job.",
     },
@@ -877,6 +881,7 @@ const cases: Case[] = [
     },
     skip: {
       ...popupSkips,
+      "content.inline": inlineSkip,
       ...listSkips,
       items: "Changing the data is the list tests' job.",
     },
@@ -982,7 +987,7 @@ const cases: Case[] = [
       "input.end": [false, true],
       ...placed,
     },
-    skip: { ...popupSkips },
+    skip: { ...popupSkips, "content.inline": inlineSkip },
   },
   {
     name: "carousel",

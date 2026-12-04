@@ -218,7 +218,7 @@ Popovers render in place by default and use the browser's top layer. `container`
 
 ## In Place
 
-A popover opens above the page. Add the `inline` attribute to `ui-popover-content` to render it where it is, inside its parent's layout and stacking, like a panel that opens out of a corner widget. Your CSS places it, so `side`, `align` and the offsets don't apply.
+A popover opens above the page. Add the `inline` attribute to `ui-popover-content` to render it where it is, inside its parent's layout and stacking, like a panel that opens out of a corner widget. It's placed against its trigger as usual, flipping and shifting to stay inside what clips it, like a frame with `overflow: hidden`.
 
 <ComponentExample
   name="popover/inline"
