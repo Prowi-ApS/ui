@@ -268,6 +268,7 @@ const AutocompleteContent = withElement(
       anchor: [Object, String] as PropType<Anchor | string | null>,
       keepMounted: optionalBoolean,
       container: containerProp,
+      inline: optionalBoolean,
     },
     slots: Object as PartSlots<typeof autocompletePrimitive, "content">,
     setup(props, { slots }) {
@@ -295,10 +296,11 @@ const AutocompleteContent = withElement(
         if (!element) {
           return null
         }
-        return renderPopup(
-          sheetViewport(autocomplete, element),
-          props.container ?? inherited()
-        )
+        const shown = sheetViewport(autocomplete, element)
+        const container = props.container ?? inherited()
+        return props.inline && !container
+          ? shown
+          : renderPopup(shown, container)
       }
     },
   })

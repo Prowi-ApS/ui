@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
   CalendarDay,
   CalendarGrid,
   CalendarHeading,
@@ -90,6 +95,20 @@ onMounted(() => {
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
+        <Autocomplete>
+          <AutocompleteInput aria-label="Search" />
+          <AutocompleteContent inline class="popup">
+            <AutocompleteList>
+              <AutocompleteItem
+                v-for="color in colors"
+                :key="color"
+                :value="color"
+                class="item"
+                >{{ color }}</AutocompleteItem
+              >
+            </AutocompleteList>
+          </AutocompleteContent>
+        </Autocomplete>
         <Tooltip>
           <TooltipTrigger>Hint</TooltipTrigger>
           <TooltipContent inline class="popup">Tip text</TooltipContent>
