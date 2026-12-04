@@ -100,6 +100,13 @@ test("a combobox filters its list inside the frame", async ({ page }) => {
   await expect(input).toHaveValue("Green")
 })
 
+test("an autocomplete suggests inside the frame", async ({ page }) => {
+  const input = page.getByRole("combobox", { name: "Search" })
+  await input.fill("bl")
+  await expectInlineBeside(page, page.getByRole("listbox"), input)
+  await expect(page.getByRole("option")).toHaveCount(1)
+})
+
 test("a tooltip and a popover stay in the frame beside their triggers", async ({
   page,
 }) => {

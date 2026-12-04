@@ -15,6 +15,7 @@ import {
 import { type Modal, type PopupResult } from "../../foundation/popups/popup"
 import { pointerModalAttribute } from "../../foundation/popups/modal-attribute"
 import {
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -302,7 +303,8 @@ type AutocompleteOptions = PortalProps & {
  * @stable
  */
 type AutocompleteContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the field the suggestions open on.
      * @defaultValue "bottom"
