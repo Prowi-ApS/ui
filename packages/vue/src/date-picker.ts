@@ -341,6 +341,7 @@ const DatePickerContent = withElement(
       keepMounted: optionalBoolean,
       // Renders the popup into this element instead of in place.
       container: containerProp,
+      inline: optionalBoolean,
     },
     slots: Object as PartSlots<typeof datePickerPrimitive, "content">,
     setup(props, { slots }) {
@@ -367,7 +368,8 @@ const DatePickerContent = withElement(
         if (!element) {
           return null
         }
-        return renderPopup(sheetViewport(picker, element), target())
+        const shown = sheetViewport(picker, element)
+        return props.inline && !target() ? shown : renderPopup(shown, target())
       }
     },
   })

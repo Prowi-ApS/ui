@@ -13,6 +13,7 @@ import {
   popupContentAttrs,
 } from "../../foundation/popups/popup"
 import {
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -167,7 +168,8 @@ type TriggerProps = {
 }
 
 type ContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the trigger the tooltip opens on.
      * @defaultValue "top"
@@ -594,6 +596,7 @@ const tooltipPrimitive = /* @__PURE__ */ definePrimitive({
           container: "value",
           arrowPadding: "number",
           anchor: "string",
+          inline: "boolean",
         },
         state: (state) => ({
           open: state.open,

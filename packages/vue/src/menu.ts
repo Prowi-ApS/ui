@@ -300,6 +300,8 @@ const MenuContent = withPayload(
         // Renders the popup into this element instead of in place. Submenus stay
         // inside their parent's popup.
         container: containerProp,
+        // Renders the popup where it is, inside the page's layout, instead of in the top layer.
+        inline: optionalBoolean,
       },
       slots: Object as PartSlots<typeof menuPrimitive, "content">,
       setup(props) {
@@ -317,9 +319,13 @@ const MenuContent = withPayload(
           if (!element) {
             return null
           }
-          return nested
-            ? element
-            : renderPopup(sheetViewport(menu, element), target())
+          if (nested) {
+            return element
+          }
+          const shown = sheetViewport(menu, element)
+          return props.inline && !target()
+            ? shown
+            : renderPopup(shown, target())
         }
       },
     })

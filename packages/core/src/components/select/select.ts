@@ -8,6 +8,7 @@ import { type AsyncOptionsStatus } from "../../foundation/lists/async-options"
 import { type Modal, type PopupResult } from "../../foundation/popups/popup"
 import { pointerModalAttribute } from "../../foundation/popups/modal-attribute"
 import {
+  type InlineProps,
   type PortalProps,
   type PositionProps,
 } from "../../foundation/platform/position"
@@ -400,7 +401,8 @@ type SelectValueProps = {
  * @stable
  */
 type SelectContentProps = PositionProps &
-  PortalProps & {
+  PortalProps &
+  InlineProps & {
     /**
      * Which side of the trigger the list opens on.
      * @defaultValue "bottom"

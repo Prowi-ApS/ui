@@ -82,6 +82,21 @@ type PortalProps = {
   container?: Element | DocumentFragment | null
 }
 
+/**
+ * Whether a popup stays in the page instead of the top layer, for the cases a frame must hold it.
+ * @stable
+ */
+type InlineProps = {
+  /**
+   * Renders the popup where it is in the page instead of in the top layer, so it stays inside a frame,
+   * like an app preview, and keeps to the frame's edges. The popup is placed against its trigger inside
+   * its nearest positioned ancestor, so give the frame a `position` other than `static`. Set `data-inline`
+   * on the content, and on every popup inside it, which stays inline too. Read when the content binds.
+   * @defaultValue false
+   */
+  inline?: boolean
+}
+
 // The box an element renders, or nothing when it renders none. One with
 // `display: contents` has no box of its own, so it's the box around what it
 // renders, text included.
@@ -141,10 +156,16 @@ type PositionOptions = {
   arrow?: HTMLElement | null | (() => HTMLElement | null | undefined)
   /** Space to keep between the arrow and the corners, in pixels. @defaultValue 6 */
   arrowPadding?: number
+  /**
+   * Places the element inside its nearest positioned ancestor instead of against the window, and
+   * keeps it inside that ancestor's edges, for a popup that stays in a frame.
+   * @defaultValue false
+   */
+  inline?: boolean
 }
 
 type Placement = Required<
-  Omit<PositionOptions, "arrow" | "arrowPadding" | "side">
+  Omit<PositionOptions, "arrow" | "arrowPadding" | "side" | "inline">
 > & { side: PhysicalSide }
 
 type Rect = { x: number; y: number; width: number; height: number }
@@ -430,6 +451,49 @@ function visibleViewport() {
   }
 }
 
+// The part of the nearest positioned ancestor an inline popup stays inside:
+// its padding box, as far as the window shows it. A popup inside another
+// inline popup, like a submenu, stays inside the frame of the outermost one.
+// With no such ancestor, the window.
+function inlineViewport(el: HTMLElement) {
+  const visible = visibleViewport()
+  let outermost = el
+  for (
+    let around = el.parentElement?.closest<HTMLElement>("[data-inline]");
+    around;
+    around = around.parentElement?.closest<HTMLElement>("[data-inline]")
+  ) {
+    outermost = around
+  }
+  const parent = outermost.offsetParent
+  if (
+    !(parent instanceof HTMLElement) ||
+    parent === el.ownerDocument.body ||
+    parent === el.ownerDocument.documentElement
+  ) {
+    return visible
+  }
+  const rect = parent.getBoundingClientRect()
+  const scaleX = parent.offsetWidth ? rect.width / parent.offsetWidth : 1
+  const scaleY = parent.offsetHeight ? rect.height / parent.offsetHeight : 1
+  const left = Math.max(visible.x, rect.x + parent.clientLeft * scaleX)
+  const top = Math.max(visible.y, rect.y + parent.clientTop * scaleY)
+  const right = Math.min(
+    visible.x + visible.width,
+    rect.x + (parent.clientLeft + parent.clientWidth) * scaleX
+  )
+  const bottom = Math.min(
+    visible.y + visible.height,
+    rect.y + (parent.clientTop + parent.clientHeight) * scaleY
+  )
+  return {
+    x: left,
+    y: top,
+    width: Math.max(0, right - left),
+    height: Math.max(0, bottom - top),
+  }
+}
+
 /**
  * Places a popup beside its anchor and keeps it there while anything moves,
  * flipping to the other side when there isn't room. The anchor can be an
@@ -464,8 +528,9 @@ function position(
     collisionPadding: Number(options.collisionPadding ?? 8),
   })
   registerUninherited(roomVariables)
+  const inline = !!read().inline
   Object.assign(el.style, {
-    position: "fixed",
+    position: inline ? "absolute" : "fixed",
     inset: "auto",
     margin: "0",
     left: "0",
@@ -551,7 +616,7 @@ function position(
       unwatchRoots = watchShadowRoots(around)
     }
     unwatched = !node && "getBoundingClientRect" in anchor
-    const viewport = visibleViewport()
+    const viewport = inline ? inlineViewport(el) : visibleViewport()
     if (
       anchoring &&
       (node !== anchoring.anchor || !fillsLayoutViewport(viewport))
@@ -560,7 +625,12 @@ function position(
     }
     if (!decided) {
       decided = true
-      if (node && shown && anchorable(node, shown, el, style, viewport)) {
+      if (
+        !inline &&
+        node &&
+        shown &&
+        anchorable(node, shown, el, style, viewport)
+      ) {
         anchoring = { anchor: node, name: nameAnchor(node) }
       } else {
         // A popup the browser placed last time keeps its anchor once closed.
@@ -1057,6 +1127,7 @@ export {
   computeArrow,
   computePlacement,
   exactSize,
+  type InlineProps,
   type PortalProps,
   position,
   type PositionOptions,

@@ -410,6 +410,7 @@ const SelectContent = withElement(
       alignItemWithTrigger: optionalBoolean,
       keepMounted: optionalBoolean,
       container: containerProp,
+      inline: optionalBoolean,
     },
     slots: Object as PartSlots<typeof selectPrimitive, "content">,
     setup(props, { slots }) {
@@ -431,10 +432,11 @@ const SelectContent = withElement(
         if (!element) {
           return null
         }
-        return renderPopup(
-          sheetViewport(select, element),
-          props.container ?? inherited()
-        )
+        const shown = sheetViewport(select, element)
+        const container = props.container ?? inherited()
+        return props.inline && !container
+          ? shown
+          : renderPopup(shown, container)
       }
     },
   })

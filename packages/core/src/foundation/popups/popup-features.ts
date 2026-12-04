@@ -12,6 +12,7 @@ import {
   position,
   preparePosition,
   type Anchor,
+  type InlineProps,
   type PositionProps,
 } from "../platform/position"
 import { composedContains } from "../platform/platform"
@@ -50,7 +51,7 @@ function contentAnchor(
 // What `position` reads on every check, from the content's newest props and
 // the component's defaults. Each component names its own `align`.
 function placementOptions(
-  props: PositionProps,
+  props: PositionProps & InlineProps,
   defaults: {
     side?: Side
     align: NonNullable<PositionProps["align"]>
@@ -67,6 +68,7 @@ function placementOptions(
     collisionPadding: props.collisionPadding,
     arrow,
     arrowPadding: props.arrowPadding,
+    inline: props.inline,
   }
 }
 

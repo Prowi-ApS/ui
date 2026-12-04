@@ -403,6 +403,7 @@ export type {
 export type {
   Align,
   Anchor,
+  InlineProps,
   PortalProps,
   PositionProps,
   VirtualAnchor,

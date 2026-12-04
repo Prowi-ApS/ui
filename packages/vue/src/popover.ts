@@ -234,7 +234,9 @@ const PopoverContent = withPayload(
             return null
           }
           const shown = sheetViewport(popover, element)
-          return props.inline ? shown : renderPopup(shown, target())
+          return props.inline && !target()
+            ? shown
+            : renderPopup(shown, target())
         }
       },
     })

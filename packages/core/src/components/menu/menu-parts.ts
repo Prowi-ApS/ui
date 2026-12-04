@@ -491,6 +491,7 @@ const menuSlots = (slot: SlotFactory<MenuState, MenuApi>) => ({
       anchor: "string",
       finalFocus: "string",
       keepMounted: "boolean",
+      inline: "boolean",
     },
     selects: selects(
       unreadBesides(
