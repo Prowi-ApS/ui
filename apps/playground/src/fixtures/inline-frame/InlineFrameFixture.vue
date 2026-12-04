@@ -179,6 +179,8 @@ onMounted(() => {
 
 .frame.small {
   height: 120px;
+  overflow: visible;
+  contain: layout paint;
   margin-top: 16px;
 }
 
